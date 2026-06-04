@@ -1,0 +1,95 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+/* === Custom Design Tokens — Costo Ristrutturazione Appartamento === */
+@theme {
+  --color-brand-50: #EBF8FF;
+  --color-brand-100: #BEE3F8;
+  --color-brand-200: #90CDF4;
+  --color-brand-300: #63B3ED;
+  --color-brand-500: #2B6CB0; /* Variant hover */
+  --color-brand-600: #1A365D; /* Blu notte — immobiliare/fiducia */
+  --color-brand-700: #1A365D;
+  --color-brand-800: #102A43;
+  --color-brand-900: #102A43;
+
+  --color-accent-400: #4FD1C5;
+  --color-accent-500: #38B2AC; /* Verde teal */
+  --color-accent-600: #2C7A7B;  /* Teal hover */
+
+  --color-dark: #1A365D;
+}
+
+/* === Global Styles === */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Lato', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  color: #1A202C;
+  background-color: #F7FAFC;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Lexend', 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+/* Monospace for prices and data */
+.font-data {
+  font-family: 'Fira Code', monospace;
+}
+
+/* === Hero Gradient — Deep Blue Notte / Indigo === */
+.gradient-hero {
+  background: linear-gradient(135deg, #102A43 0%, #1A365D 55%, #2A4365 100%);
+}
+
+/* === Sticky CTA Animation === */
+.sticky-cta-enter {
+  animation: slideUp 0.3s ease-out;
+}
+
+@keyframes slideUp {
+  from { transform: translateY(100%); opacity: 0; }
+  to   { transform: translateY(0);    opacity: 1; }
+}
+
+/* === FAQ Accordion === */
+details summary {
+  cursor: pointer;
+  list-style: none;
+}
+details summary::-webkit-details-marker {
+  display: none;
+}
+details[open] summary .faq-chevron {
+  transform: rotate(180deg);
+}
+.faq-chevron {
+  transition: transform 0.2s ease;
+}
+
+/* === CTA Buttons — Teal with Scale Effect === */
+.cta-button {
+  background-color: #38B2AC;
+  color: white;
+  font-weight: 700;
+  border-radius: 0.75rem;
+  box-shadow: 0 4px 6px -1px rgba(56, 178, 172, 0.25);
+  transition: all 0.2s ease;
+}
+
+.cta-button:hover {
+  background-color: #2C7A7B;
+  transform: scale(1.02);
+}
+
+/* === Cards with subtle borders === */
+.card-subtle {
+  background: white;
+  border: 1px solid #E2E8F0;
+  border-radius: 0.5rem;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
